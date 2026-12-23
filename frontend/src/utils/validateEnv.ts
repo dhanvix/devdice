@@ -1,34 +1,41 @@
 /**
  * Environment variable validation utility for frontend
- * Validates required Vite environment variables
+ * Validates optional Vite environment variables
  */
 
 interface EnvConfig {
   VITE_API_BASE_URL: string;
 }
 
+const DEFAULT_API_BASE_URL = '/api';
+
+function isValidApiBaseUrl(value: string): boolean {
+  if (value.startsWith('/')) {
+    return value.length > 1;
+  }
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Validates and parses environment variables
- * @throws Error if required variables are missing or invalid
+ * @throws Error if explicitly provided variables are invalid
  * @returns Validated environment configuration
  */
 export function validateEnv(): EnvConfig {
   const errors: string[] = [];
 
-  // Validate VITE_API_BASE_URL
-  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
-  if (!apiBaseUrl || apiBaseUrl.trim() === '') {
-    errors.push('VITE_API_BASE_URL must be defined and non-empty');
-  } else {
-    // Validate URL format
-    try {
-      new URL(apiBaseUrl);
-    } catch {
-      errors.push(`VITE_API_BASE_URL must be a valid URL. Got: ${apiBaseUrl}`);
-    }
+  const apiBaseUrl = getEnvConfig().VITE_API_BASE_URL;
+  if (!isValidApiBaseUrl(apiBaseUrl)) {
+    errors.push(
+      `VITE_API_BASE_URL must be a valid http(s) URL or relative path starting with '/'. Got: ${apiBaseUrl}`
+    );
   }
 
-  // If there are validation errors, throw
   if (errors.length > 0) {
     throw new Error(
       `Environment variable validation failed:\n${errors.map((e) => `  - ${e}`).join('\n')}`
@@ -45,7 +52,9 @@ export function validateEnv(): EnvConfig {
  * Should be called after validateEnv() has been run
  */
 export function getEnvConfig(): EnvConfig {
+  const raw = import.meta.env.VITE_API_BASE_URL;
   return {
-    VITE_API_BASE_URL: import.meta.env.VITE_API_BASE_URL || '/api',
+    VITE_API_BASE_URL:
+      typeof raw === 'string' && raw.trim() !== '' ? raw.trim() : DEFAULT_API_BASE_URL,
   };
 }

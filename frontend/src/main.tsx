@@ -16,15 +16,17 @@ try {
 } catch (error) {
   console.error('✗ Environment validation failed:');
   console.error((error as Error).message);
-  // In development, show error in UI
-  if (import.meta.env.DEV) {
-    document.getElementById('root')!.innerHTML = `
-      <div style="padding: 20px; color: red; font-family: monospace;">
-        <h2>Environment Configuration Error</h2>
-        <pre>${(error as Error).message}</pre>
-        <p>Please check your .env file and ensure all required variables are set.</p>
-      </div>
-    `;
+  const rootEl = document.getElementById('root');
+  if (rootEl) {
+    const wrapper = document.createElement('div');
+    wrapper.style.cssText = 'padding: 20px; color: #f87171; font-family: monospace;';
+    const heading = document.createElement('h2');
+    heading.textContent = 'Environment Configuration Error';
+    const pre = document.createElement('pre');
+    pre.textContent = (error as Error).message;
+    wrapper.appendChild(heading);
+    wrapper.appendChild(pre);
+    rootEl.replaceChildren(wrapper);
   }
   throw error;
 }
