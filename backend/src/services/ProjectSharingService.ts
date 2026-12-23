@@ -3,7 +3,7 @@
  * Backend service for handling project sharing and collaboration
  */
 
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID as uuidv4 } from 'crypto';
 import { logger } from '../utils/errorLogger';
 
 export interface SharedProject {

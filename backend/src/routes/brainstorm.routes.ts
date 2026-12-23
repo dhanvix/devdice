@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID as uuidv4 } from 'crypto';
 import * as ollamaClient from '../modules/idea-generator/ollamaClient';
 import { getRandomAPIs } from '../modules/idea-generator/randomizer';
 import { buildGenesisPrompt, GenesisScorecard } from '../modules/idea-generator/promptBuilder';

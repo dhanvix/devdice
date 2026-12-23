@@ -19,7 +19,16 @@ export class APIRegistry {
   private registryPath: string;
 
   constructor(registryPath?: string) {
-    this.registryPath = registryPath || path.join(__dirname, '../../data/api-registry.json');
+    if (registryPath) {
+      this.registryPath = registryPath;
+    } else {
+      const candidates = [
+        path.join(__dirname, '../../data/api-registry.json'),
+        path.join(process.cwd(), 'data/api-registry.json'),
+        path.join(process.cwd(), 'backend/data/api-registry.json'),
+      ];
+      this.registryPath = candidates.find((p) => fs.existsSync(p)) || candidates[0];
+    }
     this.loadAPIs();
   }
 
