@@ -2606,7 +2606,8 @@ function setNav(el,label){document.querySelectorAll('.nav-link').forEach(l=>l.cl
    *
    * Returns an array of { path, content } file entries ready for deployment.
    */
-  private _generateDeployableAppAlternate(idea: AppIdea): Array<{ path: string; content: string }> {
+  /** @internal Legacy alternate template preserved for reference */
+  protected _generateDeployableAppAlternate(idea: AppIdea): Array<{ path: string; content: string }> {
     const appName = idea.appName || 'Generated App';
     const description = idea.description || '';
     const features = idea.features || [];

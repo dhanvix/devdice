@@ -6,6 +6,13 @@ interface IdeaDisplayProps {
   idea: AppIdea;
 }
 
+function getApiBaseUrl(): string {
+  if (import.meta.env.VITE_API_URL) {
+    return `${import.meta.env.VITE_API_URL}/api`;
+  }
+  return import.meta.env.VITE_API_BASE_URL || '/api';
+}
+
 const IdeaDisplay: React.FC<IdeaDisplayProps> = ({ idea }) => {
   const [chaosLoading, setChaosLoading] = useState(false);
   const [chaosToast, setChaosToast] = useState('');
@@ -17,7 +24,7 @@ const IdeaDisplay: React.FC<IdeaDisplayProps> = ({ idea }) => {
     setChaosLoading(true);
     setChaosToast('Simulating API crash & running autonomous agent repair... ⚡');
     try {
-      await fetch('http://localhost:3002/api/mashup/sabotage', {
+      await fetch(`${getApiBaseUrl()}/mashup/sabotage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -39,9 +46,7 @@ const IdeaDisplay: React.FC<IdeaDisplayProps> = ({ idea }) => {
     setDeployLoading(true);
     try {
       // Call backend to generate a fully functioning deployable app
-      const API_BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || 'http://localhost:3002/api');
-
-      const response = await fetch(`${API_BASE_URL}/mashup/deploy-files`, {
+      const response = await fetch(`${getApiBaseUrl()}/mashup/deploy-files`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ idea }),

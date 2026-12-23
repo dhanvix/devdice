@@ -1,0 +1,14 @@
+.git
+.env
+**/.env
+.env.local
+**/.env.local
+node_modules
+**/node_modules
+dist
+**/dist
+backend/temp
+backend/test-temp
+*.zip
+*.log
+frontend/vite.config.ts.timestamp-*

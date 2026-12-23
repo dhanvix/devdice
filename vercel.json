@@ -1,28 +1,38 @@
 {
-    "version": 2,
-    "name": "gyon",
-    "buildCommand": "cd frontend && npm run build",
-    "outputDirectory": "frontend/dist",
-    "installCommand": "cd frontend && npm install",
-    "framework": "vite",
-    "rewrites": [{
-        "source": "/api/(.*)",
-        "destination": "https://gyon-backend-production.up.railway.app/api/$1"
-    }],
-    "headers": [{
-        "source": "/(.*)",
-        "headers": [{
-                "key": "X-Content-Type-Options",
-                "value": "nosniff"
-            },
-            {
-                "key": "X-Frame-Options",
-                "value": "DENY"
-            },
-            {
-                "key": "X-XSS-Protection",
-                "value": "1; mode=block"
-            }
-        ]
-    }]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "installCommand": "cd frontend && npm install && cd ../backend && npm install",
+  "buildCommand": "cd backend && npm run build && cd ../frontend && npm run build",
+  "outputDirectory": "frontend/dist",
+  "framework": "vite",
+  "functions": {
+    "api/**/*.js": {
+      "includeFiles": "backend/data/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    }
+  ]
 }

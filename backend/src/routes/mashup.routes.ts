@@ -13,10 +13,12 @@ const router = Router();
 // Get temp directory from environment or use default
 // Resolve relative paths from the backend directory (parent of dist)
 const getTempDir = (): string => {
-  const envTempDir = process.env.TEMP_DIR || 'temp';
-  return path.isAbsolute(envTempDir) 
-    ? envTempDir 
-    : path.join(__dirname, '../../', envTempDir);
+  if (process.env.TEMP_DIR) {
+    return path.isAbsolute(process.env.TEMP_DIR)
+      ? process.env.TEMP_DIR
+      : path.join(__dirname, '../../', process.env.TEMP_DIR);
+  }
+  return process.env.VERCEL ? '/tmp/mashup-maker' : path.join(__dirname, '../../temp');
 };
 
 const tempDir = getTempDir();

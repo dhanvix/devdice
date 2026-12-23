@@ -27,7 +27,7 @@ export function OllamaStatus({ className = '' }: OllamaStatusProps) {
   const checkOllamaStatus = async () => {
     try {
       // Use the same base URL as the API service
-      const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3002/api';
+      const baseUrl = import.meta.env.VITE_API_BASE_URL || '/api';
       const response = await fetch(`${baseUrl}/chatbot/status`);
       
       if (!response.ok) {
