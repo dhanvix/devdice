@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+*.tsbuildinfo
+
+# Environment variables (keep templates)
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.production
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Test & coverage
+coverage/
+.nyc_output/
+
+# Runtime temp, uploads, and generated archives
+tmp/
+temp/
+test-temp/
+uploads/
+*.zip
+
+# Vite cache and timestamp files
+.vite/
+vite.config.*.timestamp-*
+*.timestamp-*.mjs
+*.timestamp-*.js
+
+# Deployment tooling local state
+.vercel/
+.netlify/
+*.local
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
